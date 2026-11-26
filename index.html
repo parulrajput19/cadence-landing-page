@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cadence — A calm sprint-planning and deep-focus workspace built for modern product teams." />
+  <title>Cadence — Calm Sprint Planning &amp; Focus Workspace</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!--
+    Skip Link: Allows keyboard and screen-reader users to jump past
+    the sticky navigation directly to the main page content.
+  -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!--
+    ============================================================
+    SITE HEADER & NAVIGATION
+    Sticky top bar with brand identity, responsive nav links,
+    primary CTA, and mobile hamburger toggle.
+    ============================================================
+  -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Cadence Home">
+        <!-- Custom inline SVG mark ensures crisp rendering at any DPI without external requests -->
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#14181F" />
+          <path d="M9 17.5C9 13.3579 12.3579 10 16.5 10H23V14H16.5C14.567 14 13 15.567 13 17.5C13 19.433 14.567 21 16.5 21H23V25H16.5C12.3579 25 9 21.6421 9 17.5Z" fill="#FAF9F6" />
+          <circle cx="21.5" cy="17.5" r="2.5" fill="#C84B31" />
+        </svg>
+        <span class="brand-name">Cadence</span>
+      </a>
+
+      <!--
+        Mobile Menu Toggle:
+        Hidden on desktop (>= 768px) via CSS; controls visibility of #primary-navigation.
+      -->
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#features">Features</a></li>
+          <li><a class="nav-link" href="#workflow">Workflow</a></li>
+          <li><a class="nav-link" href="#pricing">Pricing</a></li>
+          <li><a class="nav-link" href="#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="btn btn-ghost btn-sm" href="#pricing">Compare Plans</a>
+          <a class="btn btn-primary btn-sm" href="#cta">Get Early Access</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!--
+    ============================================================
+    MAIN CONTENT LANDMARK
+    ============================================================
+  -->
+  <main id="main-content">
+    <!--
+      HERO SECTION
+      2-column CSS Grid on desktop: editorial value proposition on the left,
+      interactive workspace prototype on the right.
+    -->
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Release 2.4 — Calm Cycles Now Live
+          </p>
+          <h1 id="hero-heading">
+            Ship meaningful work, without the status chaos.
+          </h1>
+          <p class="hero-subtitle">
+            Cadence brings sprint planning, async check-ins, and distraction-free focus
+            timers into one quiet workspace designed for small product teams.
+          </p>
+
+          <div class="hero-cta-group">
+            <a class="btn btn-primary" href="#cta">Start Free 14-Day Trial</a>
+            <a class="btn btn-secondary" href="#workflow">See How It Works</a>
+          </div>
+
+          <!-- Key trust metrics using semantic description list -->
+          <dl class="hero-metrics" aria-label="Platform highlights">
+            <div class="metric-item">
+              <dt>Active Teams</dt>
+              <dd>12,400+</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Meeting Time Saved</dt>
+              <dd>4.5 hrs/wk</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Customer Rating</dt>
+              <dd>4.9 / 5</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!--
+          Interactive Hero Prototype Card:
+          Demonstrates our wireframe's visual preview block using live tabs
+          so visitors can toggle between Board, Focus, and Timeline modes.
+        -->
+        <div class="hero-preview" aria-label="Interactive workspace preview">
+          <div class="preview-window">
+            <div class="preview-topbar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="preview-tabs" role="tablist" aria-label="Workspace view modes">
+                <button
+                  type="button"
+                  class="preview-tab is-active"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="panel-board"
+                  id="tab-board"
+                  data-preview-tab="board"
+                >
+                  Board
+                </button>
+                <button
+                  type="button"
+                  class="preview-tab"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel-focus"
+                  id="tab-focus"
+                  data-preview-tab="focus"
+                >
+                  Focus
+                </button>
+                <button
+                  type="button"
+                  class="preview-tab"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel-timeline"
+                  id="tab-timeline"
+                  data-preview-tab="timeline"
+                >
+                  Timeline
+                </button>
+              </div>
+              <span class="preview-cycle-badge">Cycle 18</span>
+            </div>
+
+            <!-- Panel 1: Sprint Board -->
+            <div class="preview-panel" id="panel-board" role="tabpanel" aria-labelledby="tab-board">
+              <div class="preview-panel-header">
+                <div>
+                  <p class="preview-label">Current Sprint</p>
+                  <h2 class="preview-title">Checkout Redesign</h2>
+                </div>
+                <span class="status-pill status-pill-teal">On Track · 74%</span>
+              </div>
+              <ul class="task-mock-list">
+                <li class="task-mock-item">
+                  <span class="task-check is-done" aria-hidden="true">✓</span>
+                  <div class="task-mock-body">
+                    <span class="task-mock-name">Audit mobile payment sheet spacing</span>
+                    <span class="task-mock-meta">Design · Completed</span>
+                  </div>
+                  <span class="tag tag-teal">Done</span>
+                </li>
+                <li class="task-mock-item">
+                  <span class="task-check is-active" aria-hidden="true"></span>
+                  <div class="task-mock-body">
+                    <span class="task-mock-name">Implement responsive card validation</span>
+                    <span class="task-mock-meta">Frontend · In Focus (42m)</span>
+                  </div>
+                  <span class="tag tag-terra">Active</span>
+                </li>
+                <li class="task-mock-item">
+                  <span class="task-check" aria-hidden="true"></span>
+                  <div class="task-mock-body">
+                    <span class="task-mock-name">Publish release notes &amp; QA checklist</span>
+                    <span class="task-mock-meta">Team · Scheduled Thu</span>
+                  </div>
+                  <span class="tag tag-neutral">Queued</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Panel 2: Deep Focus Mode -->
+            <div class="preview-panel" id="panel-focus" role="tabpanel" aria-labelledby="tab-focus" hidden>
+              <div class="preview-panel-header">
+                <div>
+                  <p class="preview-label">Deep Work Session</p>
+                  <h2 class="preview-title">Notifications Paused</h2>
+                </div>
+                <span class="status-pill status-pill-terra">45:00 Block</span>
+              </div>
+              <div class="focus-card">
+                <div class="focus-ring" aria-hidden="true">
+                  <span class="focus-time">32:18</span>
+                  <span class="focus-caption">remaining</span>
+                </div>
+                <p class="focus-task-text">
+                  Working on: <strong>Implement responsive card validation</strong>
+                </p>
+                <p class="focus-note">
+                  Async digest will notify teammates automatically when your block ends.
+                </p>
+              </div>
+            </div>
+
+            <!-- Panel 3: Weekly Timeline -->
+            <div class="preview-panel" id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline" hidden>
+              <div class="preview-panel-header">
+                <div>
+                  <p class="preview-label">Cycle Roadmap</p>
+                  <h2 class="preview-title">Week 2 Milestones</h2>
+                </div>
+                <span class="status-pill status-pill-teal">3 Milestones</span>
+              </div>
+              <div class="timeline-bars">
+                <div class="timeline-row">
+                  <span class="timeline-day">Mon–Tue</span>
+                  <div class="timeline-track">
+                    <div class="timeline-fill fill-teal" style="width: 100%;">Wireframes &amp; Copy</div>
+                  </div>
+                </div>
+                <div class="timeline-row">
+                  <span class="timeline-day">Wed–Thu</span>
+                  <div class="timeline-track">
+                    <div class="timeline-fill fill-terra" style="width: 72%;">UI Components</div>
+                  </div>
+                </div>
+                <div class="timeline-row">
+                  <span class="timeline-day">Fri</span>
+                  <div class="timeline-track">
+                    <div class="timeline-fill fill-ink" style="width: 40%;">QA &amp; Launch</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      SOCIAL PROOF / TRUSTED TEAMS STRIP
+      Simple responsive horizontal flex/grid list of fictional partner teams.
+    -->
+    <section class="trusted-strip" aria-label="Trusted teams">
+      <div class="container trusted-inner">
+        <p class="trusted-label">Built for focused teams at</p>
+        <ul class="trusted-logos">
+          <li>Northstar Labs</li>
+          <li>Kiteworks</li>
+          <li>Bramble Studio</li>
+          <li>Ochre Health</li>
+          <li>Fieldnote Co.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!--
+      ============================================================
+      FEATURE HIGHLIGHTS SECTION
+      Uses intrinsic CSS Grid + category filter buttons powered by JS.
+      ============================================================
+    -->
+    <section class="section" id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Feature Highlights</p>
+          <h2 id="features-heading">Everything teams need, nothing that slows them down.</h2>
+          <p class="section-subtitle">
+            Every workflow is intentionally lightweight so your engineers and designers spend
+            more time building and less time grooming backlogs.
+          </p>
+        </div>
+
+        <!-- Category Filter Controls -->
+        <div class="filter-bar" role="group" aria-label="Filter features by category">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+            All Features
+          </button>
+          <button type="button" class="filter-btn" data-filter="planning" aria-pressed="false">
+            Planning
+          </button>
+          <button type="button" class="filter-btn" data-filter="focus" aria-pressed="false">
+            Deep Focus
+          </button>
+          <button type="button" class="filter-btn" data-filter="collaboration" aria-pressed="false">
+            Collaboration
+          </button>
+        </div>
+
+        <!-- Feature Grid -->
+        <div class="features-grid" id="features-grid">
+          <article class="feature-card" data-category="planning">
+            <div class="feature-icon icon-terra" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3" />
+                <path d="M8 2v4M16 2v4M3 10h18" />
+              </svg>
+            </div>
+            <h3>Two-Week Calm Cycles</h3>
+            <p>
+              Plan realistic workloads with built-in capacity limits that flag overcommitments
+              before the sprint even starts.
+            </p>
+            <span class="feature-tag">Planning</span>
+          </article>
+
+          <article class="feature-card" data-category="focus">
+            <div class="feature-icon icon-teal" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15 14" />
+              </svg>
+            </div>
+            <h3>Protected Focus Blocks</h3>
+            <p>
+              Start a timer on any task to automatically mute noisy chat pings and broadcast
+              your availability to teammates.
+            </p>
+            <span class="feature-tag">Deep Focus</span>
+          </article>
+
+          <article class="feature-card" data-category="collaboration">
+            <div class="feature-icon icon-ink" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </div>
+            <h3>Async Daily Digests</h3>
+            <p>
+              Replace recurring standup calls with a 90-second written pulse summarizing
+              progress, blockers, and next steps.
+            </p>
+            <span class="feature-tag">Collaboration</span>
+          </article>
+
+          <article class="feature-card" data-category="planning">
+            <div class="feature-icon icon-teal" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18" />
+                <path d="M7 14l4-4 4 3 5-6" />
+              </svg>
+            </div>
+            <h3>Clear Scope Health</h3>
+            <p>
+              Spot scope creep early with honest visual diffs showing what was added mid-cycle
+              versus original commitments.
+            </p>
+            <span class="feature-tag">Planning</span>
+          </article>
+
+          <article class="feature-card" data-category="focus">
+            <div class="feature-icon icon-terra" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 17 12 22 22 17" />
+                <polyline points="2 12 12 17 22 12" />
+              </svg>
+            </div>
+            <h3>Single-Task Mode</h3>
+            <p>
+              Collapse your entire board down to one active card with linked docs, acceptance
+              criteria, and quick keyboard shortcuts.
+            </p>
+            <span class="feature-tag">Deep Focus</span>
+          </article>
+
+          <article class="feature-card" data-category="collaboration">
+            <div class="feature-icon icon-ink" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3>Client-Ready Roadmaps</h3>
+            <p>
+              Share clean, read-only milestone links with stakeholders without exposing messy
+              internal tickets or engineering chatter.
+            </p>
+            <span class="feature-tag">Collaboration</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      ============================================================
+      WORKFLOW / HOW IT WORKS SECTION
+      Ordered list (<ol>) reflects sequential 1 -> 2 -> 3 user journey.
+      ============================================================
+    -->
+    <section class="section section-tinted" id="workflow" aria-labelledby="workflow-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Simple Workflow</p>
+          <h2 id="workflow-heading">From messy ideas to shipped releases in three steps.</h2>
+          <p class="section-subtitle">
+            Adopt Cadence in ten minutes without migrating a decade of old tickets.
+          </p>
+        </div>
+
+        <ol class="workflow-grid">
+          <li class="workflow-step">
+            <span class="step-number" aria-hidden="true">01</span>
+            <h3>Capture &amp; Triage Fast</h3>
+            <p>
+              Drop rough ideas, bug reports, or customer notes into your inbox. Group related
+              items into crisp deliverables with two keystrokes.
+            </p>
+          </li>
+          <li class="workflow-step">
+            <span class="step-number" aria-hidden="true">02</span>
+            <h3>Sequence a Calm Cycle</h3>
+            <p>
+              Pull only what fits your team's real capacity into a two-week cycle. Everyone sees
+              priorities clearly without endless grooming calls.
+            </p>
+          </li>
+          <li class="workflow-step">
+            <span class="step-number" aria-hidden="true">03</span>
+            <h3>Focus &amp; Ship Together</h3>
+            <p>
+              Work in protected focus blocks while Cadence compiles gentle async updates for
+              teammates and stakeholders automatically.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!--
+      ============================================================
+      PRICING SECTION
+      Interactive Monthly / Annual billing toggle updates card prices.
+      ============================================================
+    -->
+    <section class="section" id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Transparent Pricing</p>
+          <h2 id="pricing-heading">Predictable plans that grow at your pace.</h2>
+          <p class="section-subtitle">
+            Start free with your core team. Upgrade only when you need unlimited cycles and guest portals.
+          </p>
+        </div>
+
+        <!-- Billing Cycle Switch -->
+        <div class="billing-toggle" role="group" aria-label="Billing frequency">
+          <button type="button" class="billing-btn" data-billing="monthly" aria-pressed="false">
+            Monthly
+          </button>
+          <button type="button" class="billing-btn is-active" data-billing="annual" aria-pressed="true">
+            Annual <span class="save-badge">Save 20%</span>
+          </button>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Tier 1 -->
+          <article class="pricing-card">
+            <div class="pricing-top">
+              <h3>Starter</h3>
+              <p class="pricing-desc">For solo makers and early prototypes.</p>
+              <p class="pricing-amount">
+                <span class="currency">$</span>
+                <span class="price-value" data-monthly="0" data-annual="0">0</span>
+                <span class="price-period">/ user / mo</span>
+              </p>
+            </div>
+            <ul class="pricing-features">
+              <li>Up to 3 team members</li>
+              <li>2 active sprint cycles</li>
+              <li>Focus timer &amp; keyboard shortcuts</li>
+              <li>Community support</li>
+            </ul>
+            <a class="btn btn-secondary btn-full" href="#cta">Get Started Free</a>
+          </article>
+
+          <!-- Tier 2 (Highlighted) -->
+          <article class="pricing-card is-featured">
+            <div class="popular-badge">Most Popular</div>
+            <div class="pricing-top">
+              <h3>Studio</h3>
+              <p class="pricing-desc">For shipping product &amp; design teams.</p>
+              <p class="pricing-amount">
+                <span class="currency">$</span>
+                <span class="price-value" data-monthly="15" data-annual="12">12</span>
+                <span class="price-period">/ user / mo</span>
+              </p>
+            </div>
+            <ul class="pricing-features">
+              <li>Unlimited cycles &amp; roadmaps</li>
+              <li>Async daily standup digests</li>
+              <li>Client-ready read-only links</li>
+              <li>GitHub &amp; Figma integrations</li>
+            </ul>
+            <a class="btn btn-primary btn-full" href="#cta">Start 14-Day Trial</a>
+          </article>
+
+          <!-- Tier 3 -->
+          <article class="pricing-card">
+            <div class="pricing-top">
+              <h3>Organization</h3>
+              <p class="pricing-desc">For multi-squad teams needing governance.</p>
+              <p class="pricing-amount">
+                <span class="currency">$</span>
+                <span class="price-value" data-monthly="34" data-annual="28">28</span>
+                <span class="price-period">/ user / mo</span>
+              </p>
+            </div>
+            <ul class="pricing-features">
+              <li>Everything in Studio</li>
+              <li>SAML SSO &amp; role permissions</li>
+              <li>Cross-team capacity analytics</li>
+              <li>Dedicated onboarding specialist</li>
+            </ul>
+            <a class="btn btn-secondary btn-full" href="#cta">Request Demo</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      ============================================================
+      FAQ ACCORDION SECTION
+      Uses accessible button triggers with aria-expanded + hidden panels.
+      ============================================================
+    -->
+    <section class="section section-tinted" id="faq" aria-labelledby="faq-heading">
+      <div class="container faq-container">
+        <div class="section-header">
+          <p class="eyebrow">Common Questions</p>
+          <h2 id="faq-heading">Answers before you switch.</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="true"
+                aria-controls="faq-answer-1"
+                id="faq-q-1"
+              >
+                <span>How is Cadence different from traditional issue trackers?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-answer-1" role="region" aria-labelledby="faq-q-1">
+              <p>
+                Traditional tools optimize for endless configuration and notification streams.
+                Cadence intentionally limits cycle complexity and protects individual focus blocks,
+                helping teams finish what they start instead of endlessly reorganizing backlogs.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-answer-2"
+                id="faq-q-2"
+              >
+                <span>Can we import existing tasks from CSV or Markdown?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-answer-2" role="region" aria-labelledby="faq-q-2" hidden>
+              <p>
+                Yes. You can drag-and-drop CSV files or Markdown checklists directly into your
+                Cadence inbox and convert them into structured cycle items in seconds.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-answer-3"
+                id="faq-q-3"
+              >
+                <span>Does Cadence work well on tablets and phones?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-answer-3" role="region" aria-labelledby="faq-q-3" hidden>
+              <p>
+                Every screen adapts fluidly across desktop monitors, tablets, and mobile phones
+                so you can review cycle progress or post an async update from anywhere.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      ============================================================
+      EARLY ACCESS / CTA SECTION
+      Client-side validated email form with accessible live feedback.
+      ============================================================
+    -->
+    <section class="section cta-section" id="cta" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-content">
+            <p class="eyebrow eyebrow-light">Get Started Today</p>
+            <h2 id="cta-heading">Ready to bring calm focus to your next sprint?</h2>
+            <p>
+              Join 12,400+ builders receiving our workspace invite and weekly product notes.
+              No spam, unsubscribe anytime.
+            </p>
+          </div>
+
+          <form class="cta-form" id="signup-form" novalidate>
+            <div class="form-row">
+              <label class="sr-only" for="work-email">Work email address</label>
+              <input
+                type="email"
+                id="work-email"
+                name="email"
+                placeholder="you@company.com"
+                autocomplete="email"
+                required
+              />
+              <button type="submit" class="btn btn-primary">Request Access</button>
+            </div>
+            <!-- Live region announces validation errors or confirmation to screen readers -->
+            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!--
+    ============================================================
+    SITE FOOTER
+    Multi-column responsive grid collapsing cleanly on mobile.
+    ============================================================
+  -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="#top">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#FAF9F6" />
+            <path d="M9 17.5C9 13.3579 12.3579 10 16.5 10H23V14H16.5C14.567 14 13 15.567 13 17.5C13 19.433 14.567 21 16.5 21H23V25H16.5C12.3579 25 9 21.6421 9 17.5Z" fill="#14181F" />
+            <circle cx="21.5" cy="17.5" r="2.5" fill="#C84B31" />
+          </svg>
+          <span class="brand-name">Cadence</span>
+        </a>
+        <p class="footer-tagline">
+          Calm sprint planning and protected focus workflows for small, high-craft product teams.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Product</h3>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#workflow">Workflow</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="#hero">Interactive Preview</a></li>
+          <li><a href="#cta">Early Access</a></li>
+          <li><a href="#features">Focus Guide</a></li>
+          <li><a href="#workflow">Cycle Playbook</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Connect</h3>
+        <ul>
+          <li><a href="mailto:hello@cadence.example">hello@cadence.example</a></li>
+          <li><a href="#top">Release Notes</a></li>
+          <li><a href="#top">Privacy Policy</a></li>
+          <li><a href="#top">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> Cadence Workspace. Crafted with semantic HTML, CSS Grid, and vanilla JS.</p>
+      <a class="back-to-top" href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
